@@ -110,7 +110,7 @@
                 <div class="description" style="max-width:500px">
                     A comma-separated list of event keys. For Sourcegraph, use
                     <b>repo:refs_changed, repo:build_status, pr:activity, pr:participant:status</b>.
-                    Add <b>pr:deleted</b> only if your Sourcegraph release handles native Bitbucket pull request webhooks.
+                    Add <b>pr:deleted</b> only after upgrading Sourcegraph to 8.4.0 or later; earlier releases reject it.
                     <br>
                     Keys sent by this plugin:
                     <code>repo:refs_changed</code>,
