@@ -45,7 +45,9 @@ public class WebhookListener {
             return;
         }
 
-        String key = "pr:event";
+        // Every other pull request event duplicates an activity event below,
+        // except deletion, which uses the native Bitbucket key.
+        String key = event instanceof PullRequestDeletedEvent ? "pr:deleted" : null;
 
         // When review status changes, two events are fired in in all cases apart from
         // when we move from Needs Work to Unapproved.
@@ -77,6 +79,9 @@ public class WebhookListener {
             key = "pr:activity:comment";
         } else if (event instanceof PullRequestReviewersUpdatedActivityEvent) {
             key = "pr:activity:reviewers";
+        }
+        if (key == null) {
+            return;
         }
 
         handle(event, key, event.getPullRequest().getToRef().getRepository());

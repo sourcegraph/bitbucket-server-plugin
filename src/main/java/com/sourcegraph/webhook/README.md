@@ -27,9 +27,9 @@ The plugin sends these event keys in the `X-Event-Key` header:
 | `pr:activity:comment` | Pull request comments | Batch Changes |
 | `pr:activity:reviewers` | Reviewer changes | Batch Changes |
 | `pr:participant:status` | A reviewer moving from Needs work to Unapproved, which has no activity event | Batch Changes |
-| `pr:event` | Other pull request events | No |
+| `pr:deleted` | Deleted pull requests, which have no activity event | Batch Changes, in Sourcegraph releases that handle native Bitbucket pull request webhooks |
 
-A webhook subscribes to an event key or to any prefix of it: `pr:activity` matches every `pr:activity:*` key, and `repo` matches both `repo:*` keys. Avoid subscribing a Sourcegraph endpoint to `pr`, which also sends `pr:event`; Sourcegraph rejects that key.
+A webhook subscribes to an event key or to any prefix of it: `pr:activity` matches every `pr:activity:*` key, `pr` matches every `pr:*` key, and `repo` matches both `repo:*` keys. Other Bitbucket pull request events, such as opening, merging, or declining, are not sent separately, because each one also fires one of the activity events above. Subscribe a Sourcegraph endpoint to `pr:deleted` only if its release handles native Bitbucket pull request webhooks; older releases reject that key.
 
 ## Payload
 
