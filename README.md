@@ -128,6 +128,7 @@ The plugin sends webhooks that can be scoped globally, to a project, or to a rep
 1. In Sourcegraph, create an incoming webhook for your Bitbucket Server code host connection (see [Incoming webhooks](https://sourcegraph.com/docs/admin/webhooks/incoming#bitbucket-server)).
 2. In Bitbucket, go to **Administration > Add-ons > Sourcegraph** and add a webhook with scope `global`, the incoming webhook's URL as the endpoint, and its secret.
 3. Subscribe to `repo:refs_changed` for repository updates and, for Batch Changes, `repo:build_status`, `pr:activity`, and `pr:participant:status`.
+4. For `repo:build_status` webhooks, have CI post build statuses to the repository-scoped `/rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/builds` endpoint. Statuses posted to the legacy `/rest/build-status/1.0/commits/{commitId}` endpoint send no webhook, and reach Sourcegraph only when it polls.
 
 [See the `webhooks/README.md`](https://github.com/sourcegraph/bitbucket-server-plugin/tree/master/src/main/java/com/sourcegraph/webhook) for the event names, payloads, and REST API.
 
