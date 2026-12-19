@@ -31,6 +31,8 @@ The plugin sends these event keys in the `X-Event-Key` header:
 
 A webhook subscribes to an event key or to any prefix of it: `pr:activity` matches every `pr:activity:*` key, and `repo` matches both `repo:*` keys. Avoid subscribing a Sourcegraph endpoint to `pr`, which also sends `pr:event`; Sourcegraph rejects that key.
 
+Bitbucket raises the build status event only for statuses posted to the repository-scoped endpoint, `POST /rest/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/builds`. Statuses posted to the legacy `POST /rest/build-status/1.0/commits/{commitId}` endpoint have no repository, so they send no `repo:build_status` webhook and reach Sourcegraph only when it polls. Jenkins' Stash Notifier plugin uses the legacy endpoint; Atlassian's Bitbucket Server Integration plugin uses the repository-scoped one.
+
 ## Payload
 
 The event payload HTTP POST request is sent when an event is fired. In the case that the request fails, it is retried up to four more times, after 20 seconds, 1 minute, 2 minutes, and 5 minutes. The outcomes of these requests are recorded in the logs and the last error is shown on the plugin's admin page.
