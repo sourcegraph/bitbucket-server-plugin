@@ -196,7 +196,7 @@ There will be a 204 response code if successful.
 
 **JSON Fields:**
 
-- name - string id for webhook
+- name - unique string id for the webhook. Creating a webhook with a name that already exists replaces that webhook's scope, events, endpoint, and secret
 - scope - can be either `global`, `project:<project name>`, or `repository:<project key>/<repository slug>`
 - events - list of [event keys](#events) or prefixes of them
 - endpoint - url that the event payload will be sent to

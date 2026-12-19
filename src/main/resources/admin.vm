@@ -85,7 +85,7 @@
                 <label for="name">Name:</label>
                 <input class="text long-field" type="text" name="name" id="name" required minlength="1">
                 <div class="description">
-                    An arbitrary name to identify this webhook.
+                    A unique name for this webhook. Adding a webhook with a name that already exists replaces that webhook's scope, events, endpoint, and secret.
                 </div>
             </div>
             <div class="field-group">
