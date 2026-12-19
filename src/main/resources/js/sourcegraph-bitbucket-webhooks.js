@@ -25,7 +25,12 @@ AJS.toInit(async () => {
         submitBtn.classList.add('disabled')
         messageContainer.classList.remove(...errorClasses, ...successClasses)
         messageContainer.classList.add('hidden')
-        const parsedEvents = form.elements.events.value.trim() ? form.elements.events.value.split(',') : []
+        const parsedEvents = Array.from(form.querySelectorAll('input[name="events"]:checked'), input => input.value)
+        if (parsedEvents.length === 0) {
+            submitBtn.classList.remove('disabled')
+            showMessage('error', 'Select at least one event.')
+            return
+        }
         const response = await fetch(restURL, {
             method: 'POST',
             headers: {

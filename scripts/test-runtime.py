@@ -237,7 +237,7 @@ def run(args):
         required = {
             "runtime-test": {(key, repo) for key in core for repo in [rep_1, other]},
             "runtime-project": {(key, rep_1) for key in scoped},
-            "runtime-repository": {(key, rep_1) for key in scoped + ["pr:event"]},
+            "runtime-repository": {(key, rep_1) for key in scoped},
             "runtime-other": {(key, other) for key in scoped},
         }
         allowed_repos = {"runtime-test": {rep_1, other}, "runtime-project": {rep_1},
@@ -255,6 +255,8 @@ def run(args):
             assert hmac.compare_digest(signature, "sha256=" + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest())
             if key == "ping":
                 continue
+            # Other pull request events duplicate an activity event, so they are never sent.
+            assert key != "pr:event", (name, key)
             assert any(key == event or key.startswith(event + ":") for event in hooks[name][1]), (name, key)
             received[name].add((key, repository_of(key, json.loads(body))))
         names = {rep_1: "PROJECT_1/rep_1", other: "SGTEST/allowed"}
